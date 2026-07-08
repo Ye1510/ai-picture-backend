@@ -1,0 +1,55 @@
+package {{package}}.service;
+
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import {{package}}.model.dto.{{module}}.{{Entity}}AddRequest;
+import {{package}}.model.dto.{{module}}.{{Entity}}QueryRequest;
+import {{package}}.model.entity.{{Entity}};
+import {{package}}.model.entity.User;
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
+
+import javax.annotation.Resource;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+/**
+ * {{Entity}} Service 单元测试
+ */
+@SpringBootTest
+class {{Entity}}ServiceTest {
+
+    @Resource
+    private {{Entity}}Service {{entity}}Service;
+
+    @Resource
+    private UserService userService;
+
+    // === add ===
+    @Test
+    void testAdd{{Entity}}_shouldPersistAndReturnId() {
+        // TODO: 准备测试用户，构造 AddRequest，调用 add
+        // 断言：返回 id > 0，getById 不为 null
+    }
+
+    // === valid ===
+    @Test
+    void testValid{{Entity}}_addMode_shouldThrowWhenRequiredFieldsNull() {
+        // TODO: add=true 时必填字段为空应抛 BusinessException
+    }
+
+    @Test
+    void testValid{{Entity}}_updateMode_shouldAllowPartialFields() {
+        // TODO: add=false 时只校验有值的字段
+    }
+
+    // === getQueryWrapper ===
+    @Test
+    void testGetQueryWrapper_shouldBuildLikeForStringFields() {
+        // TODO: 构造 QueryRequest，验证 queryWrapper 包含 like 条件
+    }
+
+    @Test
+    void testGetQueryWrapper_shouldBuildEqForLongFields() {
+        // TODO: 构造 QueryRequest，验证 queryWrapper 包含 eq 条件
+    }
+}

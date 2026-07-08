@@ -1,0 +1,65 @@
+package {{package}}.model.vo;
+
+import {{package}}.model.entity.{{Entity}};
+import lombok.Data;
+import org.springframework.beans.BeanUtils;
+
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+
+/**
+ * {{Entity}} 视图对象
+ */
+@Data
+public class {{Entity}}VO implements Serializable {
+
+    private Long id;
+
+    {{voFieldDeclarations}}
+
+    private Long userId;
+
+    private Date createTime;
+
+    private Date editTime;
+
+    private Date updateTime;
+
+    /**
+     * 创建用户信息
+     */
+    private UserVO user;
+
+    /**
+     * 权限列表
+     */
+    private List<String> permissionList = new ArrayList<>();
+
+    private static final long serialVersionUID = 1L;
+
+    /**
+     * 封装类转对象
+     */
+    public static {{Entity}} voToObj({{Entity}}VO vo) {
+        if (vo == null) {
+            return null;
+        }
+        {{Entity}} entity = new {{Entity}}();
+        BeanUtils.copyProperties(vo, entity);
+        return entity;
+    }
+
+    /**
+     * 对象转封装类
+     */
+    public static {{Entity}}VO objToVo({{Entity}} entity) {
+        if (entity == null) {
+            return null;
+        }
+        {{Entity}}VO vo = new {{Entity}}VO();
+        BeanUtils.copyProperties(entity, vo);
+        return vo;
+    }
+}

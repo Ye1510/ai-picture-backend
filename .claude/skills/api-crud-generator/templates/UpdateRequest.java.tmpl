@@ -1,0 +1,21 @@
+package {{package}}.model.dto.{{module}};
+
+import lombok.Data;
+
+import java.io.Serializable;
+
+/**
+ * {{Entity}} 更新请求（管理员）
+ */
+@Data
+public class {{Entity}}UpdateRequest implements Serializable {
+
+    /**
+     * id
+     */
+    private Long id;
+
+    {{dtoFieldDeclarations}}
+
+    private static final long serialVersionUID = 1L;
+}

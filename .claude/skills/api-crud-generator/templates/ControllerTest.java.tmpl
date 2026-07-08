@@ -1,0 +1,63 @@
+package {{package}}.controller;
+
+import {{package}}.model.entity.{{Entity}};
+import {{package}}.model.entity.User;
+import {{package}}.service.{{Entity}}Service;
+import {{package}}.service.UserService;
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+import org.springframework.web.context.WebApplicationContext;
+
+import javax.annotation.Resource;
+
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+
+/**
+ * {{Entity}} Controller 集成测试
+ *
+ * 注意：需要 MockMvc 配置和登录态模拟才能完整运行
+ */
+@SpringBootTest
+class {{Entity}}ControllerTest {
+
+    @Resource
+    private WebApplicationContext wac;
+
+    @Resource
+    private {{Entity}}Service {{entity}}Service;
+
+    @Resource
+    private UserService userService;
+
+    // === add ===
+    @Test
+    void testAdd{{Entity}}_shouldReturnId() {
+        // TODO: 模拟登录用户，构造 AddRequest，调用 POST /{{entity}}/add
+    }
+
+    // === delete ===
+    @Test
+    void testDelete{{Entity}}_shouldReturnTrue() {
+        // TODO: 创建测试数据，调用 POST /{{entity}}/delete
+    }
+
+    // === get/vo ===
+    @Test
+    void testGet{{Entity}}VO_shouldReturnVO() {
+        // TODO: 创建测试数据，调用 GET /{{entity}}/get/vo?id=xxx
+    }
+
+    // === list/page/vo ===
+    @Test
+    void testList{{Entity}}VOByPage_shouldReturnPage() {
+        // TODO: 调用 POST /{{entity}}/list/page/vo，校验分页结果
+    }
+
+    // === edit ===
+    @Test
+    void testEdit{{Entity}}_shouldReturnTrue() {
+        // TODO: 创建测试数据，调用 POST /{{entity}}/edit
+    }
+}

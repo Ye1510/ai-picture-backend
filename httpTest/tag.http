@@ -1,0 +1,102 @@
+### ============================================================
+### Tag CRUD API 测试 —— 由 api-crud-generator Skill 自动生成
+### 所有端点可在 Knife4j (http://localhost:8123/api/doc.html) 中演示
+### ============================================================
+
+### 1. 新增标签（管理员）
+POST http://localhost:8123/api/tag/add
+Content-Type: application/json
+Cookie: {{adminCookie}}
+
+{
+  "name": "风景",
+  "type": 0
+}
+
+### 2. 新增标签（普通用户 - 应 401）
+POST http://localhost:8123/api/tag/add
+Content-Type: application/json
+Cookie: {{commonUserCookie}}
+
+{
+  "name": "测试标签",
+  "type": 1
+}
+
+### 3. 按 ID 查询 VO（公开接口）
+GET http://localhost:8123/api/tag/get/vo?id={{tagId}}
+Cookie: {{adminCookie}}
+
+### 4. 分页查询 VO（公开接口，pageSize 上限 20）
+POST http://localhost:8123/api/tag/list/page/vo
+Content-Type: application/json
+Cookie: {{commonUserCookie}}
+
+{
+  "current": 1,
+  "pageSize": 10,
+  "sortField": "createTime",
+  "sortOrder": "descend"
+}
+
+### 5. 按名称模糊搜索
+POST http://localhost:8123/api/tag/list/page/vo
+Content-Type: application/json
+Cookie: {{adminCookie}}
+
+{
+  "current": 1,
+  "pageSize": 10,
+  "name": "风"
+}
+
+### 6. 按类型筛选
+POST http://localhost:8123/api/tag/list/page/vo
+Content-Type: application/json
+Cookie: {{adminCookie}}
+
+{
+  "current": 1,
+  "pageSize": 10,
+  "type": 0
+}
+
+### 7. 管理员更新
+POST http://localhost:8123/api/tag/update
+Content-Type: application/json
+Cookie: {{adminCookie}}
+
+{
+  "id": {{tagId}},
+  "name": "自然风光",
+  "type": 0
+}
+
+### 8. 用户编辑（空间权限 picture:edit）
+POST http://localhost:8123/api/tag/edit
+Content-Type: application/json
+Cookie: {{adminCookie}}
+
+{
+  "id": {{tagId}},
+  "name": "城市风景"
+}
+
+### 9. 管理员分页查询（原始实体）
+POST http://localhost:8123/api/tag/list/page
+Content-Type: application/json
+Cookie: {{adminCookie}}
+
+{
+  "current": 1,
+  "pageSize": 10
+}
+
+### 10. 删除标签（管理员）
+POST http://localhost:8123/api/tag/delete
+Content-Type: application/json
+Cookie: {{adminCookie}}
+
+{
+  "id": {{tagId}}
+}

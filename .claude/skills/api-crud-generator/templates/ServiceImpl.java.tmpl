@@ -1,0 +1,116 @@
+package {{package}}.service.impl;
+
+import cn.hutool.core.collection.CollUtil;
+import cn.hutool.core.util.ObjUtil;
+import cn.hutool.core.util.StrUtil;
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import {{package}}.exception.BusinessException;
+import {{package}}.exception.ErrorCode;
+import {{package}}.exception.ThrowUtils;
+import {{package}}.mapper.{{Entity}}Mapper;
+import {{package}}.model.dto.{{module}}.{{Entity}}AddRequest;
+import {{package}}.model.dto.{{module}}.{{Entity}}QueryRequest;
+import {{package}}.model.entity.{{Entity}};
+import {{package}}.model.entity.User;
+import {{package}}.model.vo.{{Entity}}VO;
+import {{package}}.model.vo.UserVO;
+import {{package}}.service.{{Entity}}Service;
+import {{package}}.service.UserService;
+import org.springframework.beans.BeanUtils;
+import org.springframework.stereotype.Service;
+
+import javax.annotation.Resource;
+import javax.servlet.http.HttpServletRequest;
+import java.util.*;
+import java.util.stream.Collectors;
+
+/**
+ * {{Entity}} 服务实现
+ */
+@Service
+public class {{Entity}}ServiceImpl
+        extends ServiceImpl<{{Entity}}Mapper, {{Entity}}>
+        implements {{Entity}}Service {
+
+    @Resource
+    private UserService userService;
+
+    @Override
+    public long add{{Entity}}({{Entity}}AddRequest req, User loginUser) {
+        {{Entity}} entity = new {{Entity}}();
+        BeanUtils.copyProperties(req, entity);
+        // 设置默认值
+        {{fieldDefaults}}
+        // 校验
+        valid{{Entity}}(entity, true);
+        entity.setUserId(loginUser.getId());
+        // 保存
+        boolean result = this.save(entity);
+        ThrowUtils.throwIf(!result, ErrorCode.OPERATION_ERROR, "保存{{Entity}}失败");
+        return entity.getId();
+    }
+
+    @Override
+    public void valid{{Entity}}({{Entity}} entity, boolean add) {
+        ThrowUtils.throwIf(entity == null, ErrorCode.PARAMS_ERROR);
+        {{fieldValidations}}
+    }
+
+    @Override
+    public {{Entity}}VO get{{Entity}}VO({{Entity}} entity, HttpServletRequest request) {
+        {{Entity}}VO vo = {{Entity}}VO.objToVo(entity);
+        // 填充关联用户
+        Long userId = entity.getUserId();
+        if (userId != null && userId > 0) {
+            User user = userService.getById(userId);
+            vo.setUser(userService.getUserVO(user));
+        }
+        return vo;
+    }
+
+    @Override
+    public Page<{{Entity}}VO> get{{Entity}}VOPage(Page<{{Entity}}> page, HttpServletRequest request) {
+        List<{{Entity}}> list = page.getRecords();
+        Page<{{Entity}}VO> voPage = new Page<>(page.getCurrent(), page.getSize(), page.getTotal());
+        if (CollUtil.isEmpty(list)) {
+            return voPage;
+        }
+        // 对象列表 => 封装对象列表
+        List<{{Entity}}VO> voList = list.stream()
+                .map({{Entity}}VO::objToVo)
+                .collect(Collectors.toList());
+        // 批量查询关联用户（防 N+1）
+        Set<Long> userIdSet = list.stream()
+                .map({{Entity}}::getUserId)
+                .collect(Collectors.toSet());
+        Map<Long, List<User>> userMap = userService.listByIds(userIdSet)
+                .stream()
+                .collect(Collectors.groupingBy(User::getId));
+        // 填充每个 VO
+        voList.forEach(vo -> {
+            Long uid = vo.getUserId();
+            User user = userMap.containsKey(uid) ? userMap.get(uid).get(0) : null;
+            vo.setUser(userService.getUserVO(user));
+        });
+        voPage.setRecords(voList);
+        return voPage;
+    }
+
+    @Override
+    public QueryWrapper<{{Entity}}> getQueryWrapper({{Entity}}QueryRequest req) {
+        QueryWrapper<{{Entity}}> qw = new QueryWrapper<>();
+        if (req == null) {
+            return qw;
+        }
+        {{queryConditions}}
+        // 排序
+        String sortField = req.getSortField();
+        String sortOrder = req.getSortOrder();
+        if (StrUtil.isNotEmpty(sortField)) {
+            qw.orderBy(true, "ascend".equals(sortOrder), sortField);
+        }
+        return qw;
+    }
+}

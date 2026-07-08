@@ -1,0 +1,144 @@
+package {{package}}.controller;
+
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import {{package}}.annotation.AuthCheck;
+import {{package}}.common.BaseResponse;
+import {{package}}.common.DeleteRequest;
+import {{package}}.common.ResultUtils;
+import {{package}}.constant.UserConstant;
+import {{package}}.exception.BusinessException;
+import {{package}}.exception.ErrorCode;
+import {{package}}.exception.ThrowUtils;
+import {{package}}.model.dto.{{module}}.{{Entity}}AddRequest;
+import {{package}}.model.dto.{{module}}.{{Entity}}EditRequest;
+import {{package}}.model.dto.{{module}}.{{Entity}}QueryRequest;
+import {{package}}.model.dto.{{module}}.{{Entity}}UpdateRequest;
+import {{package}}.model.entity.{{Entity}};
+import {{package}}.model.entity.User;
+import {{package}}.model.vo.{{Entity}}VO;
+import {{package}}.service.{{Entity}}Service;
+import {{package}}.service.UserService;
+import org.springframework.beans.BeanUtils;
+import org.springframework.web.bind.annotation.*;
+
+import javax.annotation.Resource;
+import javax.servlet.http.HttpServletRequest;
+
+/**
+ * {{Entity}} 控制器
+ */
+@RestController
+@RequestMapping("/{{entity}}")
+public class {{Entity}}Controller {
+
+    @Resource
+    private {{Entity}}Service {{entity}}Service;
+
+    @Resource
+    private UserService userService;
+
+    // ==================== 新增 ====================
+
+    @PostMapping("/add")
+    {{addAuth}}
+    public BaseResponse<Long> add{{Entity}}(
+            @RequestBody {{Entity}}AddRequest req, HttpServletRequest request) {
+        ThrowUtils.throwIf(req == null, ErrorCode.PARAMS_ERROR);
+        User loginUser = userService.getLoginUser(request);
+        long id = {{entity}}Service.add{{Entity}}(req, loginUser);
+        return ResultUtils.success(id);
+    }
+
+    // ==================== 删除 ====================
+
+    @PostMapping("/delete")
+    {{deleteAuth}}
+    public BaseResponse<Boolean> delete{{Entity}}(@RequestBody DeleteRequest deleteRequest) {
+        ThrowUtils.throwIf(deleteRequest == null || deleteRequest.getId() <= 0,
+                ErrorCode.PARAMS_ERROR);
+        {{Entity}} old = {{entity}}Service.getById(deleteRequest.getId());
+        ThrowUtils.throwIf(old == null, ErrorCode.NOT_FOUND_ERROR);
+        boolean result = {{entity}}Service.removeById(deleteRequest.getId());
+        ThrowUtils.throwIf(!result, ErrorCode.OPERATION_ERROR);
+        return ResultUtils.success(true);
+    }
+
+    // ==================== 管理员更新 ====================
+
+    @PostMapping("/update")
+    {{updateAuth}}
+    public BaseResponse<Boolean> update{{Entity}}(@RequestBody {{Entity}}UpdateRequest req) {
+        ThrowUtils.throwIf(req == null || req.getId() <= 0, ErrorCode.PARAMS_ERROR);
+        {{Entity}} entity = new {{Entity}}();
+        BeanUtils.copyProperties(req, entity);
+        {{entity}}Service.valid{{Entity}}(entity, false);
+        {{Entity}} old = {{entity}}Service.getById(req.getId());
+        ThrowUtils.throwIf(old == null, ErrorCode.NOT_FOUND_ERROR);
+        boolean result = {{entity}}Service.updateById(entity);
+        ThrowUtils.throwIf(!result, ErrorCode.OPERATION_ERROR);
+        return ResultUtils.success(true);
+    }
+
+    // ==================== 按 ID 查询（管理员）====================
+
+    @GetMapping("/get")
+    {{getAuth}}
+    public BaseResponse<{{Entity}}> get{{Entity}}ById(long id) {
+        ThrowUtils.throwIf(id <= 0, ErrorCode.PARAMS_ERROR);
+        {{Entity}} entity = {{entity}}Service.getById(id);
+        ThrowUtils.throwIf(entity == null, ErrorCode.NOT_FOUND_ERROR);
+        return ResultUtils.success(entity);
+    }
+
+    // ==================== 按 ID 查询 VO ====================
+
+    @GetMapping("/get/vo")
+    public BaseResponse<{{Entity}}VO> get{{Entity}}VOById(
+            long id, HttpServletRequest request) {
+        ThrowUtils.throwIf(id <= 0, ErrorCode.PARAMS_ERROR);
+        {{Entity}} entity = {{entity}}Service.getById(id);
+        ThrowUtils.throwIf(entity == null, ErrorCode.NOT_FOUND_ERROR);
+        return ResultUtils.success({{entity}}Service.get{{Entity}}VO(entity, request));
+    }
+
+    // ==================== 分页查询（管理员）====================
+
+    @PostMapping("/list/page")
+    {{listAuth}}
+    public BaseResponse<Page<{{Entity}}>> list{{Entity}}ByPage(
+            @RequestBody {{Entity}}QueryRequest req) {
+        Page<{{Entity}}> page = {{entity}}Service.page(
+                new Page<>(req.getCurrent(), req.getPageSize()),
+                {{entity}}Service.getQueryWrapper(req));
+        return ResultUtils.success(page);
+    }
+
+    // ==================== 分页查询 VO ====================
+
+    @PostMapping("/list/page/vo")
+    public BaseResponse<Page<{{Entity}}VO>> list{{Entity}}VOByPage(
+            @RequestBody {{Entity}}QueryRequest req, HttpServletRequest request) {
+        ThrowUtils.throwIf(req.getPageSize() > 20, ErrorCode.PARAMS_ERROR);
+        Page<{{Entity}}> page = {{entity}}Service.page(
+                new Page<>(req.getCurrent(), req.getPageSize()),
+                {{entity}}Service.getQueryWrapper(req));
+        return ResultUtils.success({{entity}}Service.get{{Entity}}VOPage(page, request));
+    }
+
+    // ==================== 用户编辑 ====================
+
+    @PostMapping("/edit")
+    {{editAuth}}
+    public BaseResponse<Boolean> edit{{Entity}}(
+            @RequestBody {{Entity}}EditRequest req, HttpServletRequest request) {
+        ThrowUtils.throwIf(req == null || req.getId() <= 0, ErrorCode.PARAMS_ERROR);
+        {{Entity}} entity = new {{Entity}}();
+        BeanUtils.copyProperties(req, entity);
+        {{entity}}Service.valid{{Entity}}(entity, false);
+        {{Entity}} old = {{entity}}Service.getById(req.getId());
+        ThrowUtils.throwIf(old == null, ErrorCode.NOT_FOUND_ERROR);
+        boolean result = {{entity}}Service.updateById(entity);
+        ThrowUtils.throwIf(!result, ErrorCode.OPERATION_ERROR);
+        return ResultUtils.success(true);
+    }
+}

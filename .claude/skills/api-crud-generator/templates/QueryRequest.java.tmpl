@@ -1,0 +1,24 @@
+package {{package}}.model.dto.{{module}};
+
+import {{package}}.common.PageRequest;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+
+import java.io.Serializable;
+
+/**
+ * {{Entity}} 查询请求
+ */
+@EqualsAndHashCode(callSuper = true)
+@Data
+public class {{Entity}}QueryRequest extends PageRequest implements Serializable {
+
+    /**
+     * id
+     */
+    private Long id;
+
+    {{dtoFieldDeclarations}}
+
+    private static final long serialVersionUID = 1L;
+}

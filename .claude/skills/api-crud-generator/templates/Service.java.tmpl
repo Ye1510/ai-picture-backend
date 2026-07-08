@@ -1,0 +1,44 @@
+package {{package}}.service;
+
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.baomidou.mybatisplus.extension.service.IService;
+import {{package}}.model.dto.{{module}}.{{Entity}}AddRequest;
+import {{package}}.model.dto.{{module}}.{{Entity}}QueryRequest;
+import {{package}}.model.entity.{{Entity}};
+import {{package}}.model.entity.User;
+import {{package}}.model.vo.{{Entity}}VO;
+
+import javax.servlet.http.HttpServletRequest;
+
+/**
+ * {{Entity}} 服务
+ */
+public interface {{Entity}}Service extends IService<{{Entity}}> {
+
+    /**
+     * 添加 {{Entity}}
+     */
+    long add{{Entity}}({{Entity}}AddRequest req, User loginUser);
+
+    /**
+     * 校验 {{Entity}} 数据
+     * @param add true=创建时校验，false=更新时校验
+     */
+    void valid{{Entity}}({{Entity}} entity, boolean add);
+
+    /**
+     * 获取单个 {{Entity}} VO
+     */
+    {{Entity}}VO get{{Entity}}VO({{Entity}} entity, HttpServletRequest request);
+
+    /**
+     * 获取分页 {{Entity}} VO
+     */
+    Page<{{Entity}}VO> get{{Entity}}VOPage(Page<{{Entity}}> page, HttpServletRequest request);
+
+    /**
+     * 构建查询条件
+     */
+    QueryWrapper<{{Entity}}> getQueryWrapper({{Entity}}QueryRequest req);
+}
